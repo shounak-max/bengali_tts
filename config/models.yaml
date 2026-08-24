@@ -1,0 +1,191 @@
+# Avatar TTS Bengali Model Registry Configuration
+# Add, modify, or disable models here without touching the UI code.
+
+models:
+  # ==========================================
+  # 1. API-Based Models (Free / Cloud)
+  # ==========================================
+  - id: "edge_bn_bashkar"
+    name: "Edge-TTS — Bashkar Neural (IN)"
+    type: "api"
+    provider: "microsoft_edge"
+    adapter_class: "EdgeTTSAdapter"
+    enabled: true
+    voice: "bn-IN-BashkarNeural"
+    gender: "Male"
+    locale: "bn-IN"
+    region: "India (West Bengal)"
+    sample_rate: 24000
+    cost_per_million_chars: 0.00
+    description: "Microsoft Neural Bengali male voice (Indian dialect). Natural cadence and clear pronunciation."
+    default_params:
+      rate: "+0%"
+      pitch: "+0Hz"
+      volume: "+0%"
+
+  - id: "edge_bn_tanishaa"
+    name: "Edge-TTS — Tanishaa Neural (IN)"
+    type: "api"
+    provider: "microsoft_edge"
+    adapter_class: "EdgeTTSAdapter"
+    enabled: true
+    voice: "bn-IN-TanishaaNeural"
+    gender: "Female"
+    locale: "bn-IN"
+    region: "India (West Bengal)"
+    sample_rate: 24000
+    cost_per_million_chars: 0.00
+    description: "Microsoft Neural Bengali female voice (Indian dialect). Warm tone, great for literary reading."
+    default_params:
+      rate: "+0%"
+      pitch: "+0Hz"
+      volume: "+0%"
+
+  - id: "edge_bn_nabanita"
+    name: "Edge-TTS — Nabanita Neural (BD)"
+    type: "api"
+    provider: "microsoft_edge"
+    adapter_class: "EdgeTTSAdapter"
+    enabled: true
+    voice: "bn-BD-NabanitaNeural"
+    gender: "Female"
+    locale: "bn-BD"
+    region: "Bangladesh"
+    sample_rate: 24000
+    cost_per_million_chars: 0.00
+    description: "Microsoft Neural Bengali female voice (Bangladeshi dialect). Fluent and expressive."
+    default_params:
+      rate: "+0%"
+      pitch: "+0Hz"
+      volume: "+0%"
+
+  - id: "edge_bn_pradeep"
+    name: "Edge-TTS — Pradeep Neural (BD)"
+    type: "api"
+    provider: "microsoft_edge"
+    adapter_class: "EdgeTTSAdapter"
+    enabled: true
+    voice: "bn-BD-PradeepNeural"
+    gender: "Male"
+    locale: "bn-BD"
+    region: "Bangladesh"
+    sample_rate: 24000
+    cost_per_million_chars: 0.00
+    description: "Microsoft Neural Bengali male voice (Bangladeshi dialect). Deep, articulate narrator tone."
+    default_params:
+      rate: "+0%"
+      pitch: "+0Hz"
+      volume: "+0%"
+
+  - id: "gtts_bengali"
+    name: "Google Translate TTS (gTTS)"
+    type: "api"
+    provider: "google_translate"
+    adapter_class: "GTTSAdapter"
+    enabled: true
+    voice: "bn"
+    gender: "Female"
+    locale: "bn"
+    region: "Standard Bengali"
+    sample_rate: 24000
+    cost_per_million_chars: 0.00
+    description: "Google Translate Text-to-Speech API. Lightweight, highly reliable, standard Bengali pronunciation."
+    default_params:
+      slow: false
+
+  # ==========================================
+  # 2. Local Models (Self-hosted / Offline)
+  # ==========================================
+  - id: "mms_bengali_local"
+    name: "Meta MMS-TTS Bengali (Local VITS)"
+    type: "local"
+    provider: "meta_facebook"
+    adapter_class: "LocalMMSAdapter"
+    enabled: true
+    checkpoint: "facebook/mms-tts-ben"
+    device: "cpu" # Set to 'cuda' if GPU is available
+    gender: "Female"
+    locale: "bn"
+    region: "Standard Bengali"
+    sample_rate: 16000
+    cost_per_million_chars: 0.00
+    description: "Meta Massively Multilingual Speech (MMS) VITS model. Runs 100% locally and offline."
+    default_params:
+      speaking_rate: 1.0
+      noise_scale: 0.667
+      noise_scale_dur: 0.8
+
+  - id: "custom_local_vits"
+    name: "Custom Local Checkpoint (VITS/PyTorch)"
+    type: "local"
+    provider: "custom"
+    adapter_class: "LocalCustomAdapter"
+    enabled: true
+    checkpoint_path: "" # Specify local path or HF repo
+    device: "cpu"
+    gender: "Configurable"
+    locale: "bn"
+    region: "Custom"
+    sample_rate: 22050
+    cost_per_million_chars: 0.00
+    description: "Generic adapter for testing local PyTorch/HF checkpoints, VITS models, or fine-tuned weights."
+    default_params:
+      rate: 1.0
+
+  - id: "indic_parler_bengali"
+    name: "IndicParler-TTS Bengali (AI4Bharat)"
+    type: "local"
+    provider: "ai4bharat"
+    adapter_class: "IndicParlerAdapter"
+    enabled: true
+    checkpoint: "ai4bharat/indic-parler-tts"
+    device: "cpu" # Set to 'cuda' if GPU is available
+    gender: "Controllable"
+    locale: "bn"
+    region: "Indic / Bengali"
+    sample_rate: 44100
+    cost_per_million_chars: 0.00
+    description: "AI4Bharat IndicParler-TTS: controllable Indic speech synthesis. Supports voice style, emotion (happy, sad, news), gender, and pace via natural-language descriptions. Runs locally on CPU/GPU."
+    default_params:
+      description: "A female speaker with a clear, calm, and moderate-paced tone, speaking in Bengali."
+
+  # ==========================================
+  # 3. Cloud Provider (Commercial APIs)
+  # ==========================================
+  - id: "azure_speech_bengali"
+    name: "Azure Speech Bengali (Cloud API)"
+    type: "api"
+    provider: "azure_cognitive"
+    adapter_class: "CloudAPIAdapter"
+    enabled: true
+    voice: "bn-IN-BashkarNeural"
+    gender: "Male"
+    locale: "bn-IN"
+    region: "India"
+    sample_rate: 24000
+    cost_per_million_chars: 16.00 # $16 per 1M characters
+    auth_key_env: "AZURE_SPEECH_KEY"
+    auth_region_env: "AZURE_SPEECH_REGION"
+    description: "Microsoft Azure Cognitive Services Speech API for enterprise-grade synthesis."
+    default_params:
+      rate: "+0%"
+      pitch: "+0Hz"
+
+  # ==========================================
+  # 4. Mock Adapter (Synthetic Benchmark)
+  # ==========================================
+  - id: "mock_tts_benchmark"
+    name: "Mock Synthetic Bengali (Zero-Latency Benchmark)"
+    type: "local"
+    provider: "benchmark"
+    adapter_class: "MockTTSAdapter"
+    enabled: true
+    voice: "mock-synth"
+    gender: "Neutral"
+    locale: "bn"
+    region: "Synthetic"
+    sample_rate: 22050
+    cost_per_million_chars: 0.00
+    description: "Generates tonal synthetic speech for instant pipeline verification, stress testing, and mock benchmarking."
+    default_params:
+      frequency: 220
