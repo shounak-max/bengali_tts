@@ -147,7 +147,7 @@ models:
     cost_per_million_chars: 0.00
     description: "AI4Bharat IndicParler-TTS: controllable Indic speech synthesis. Supports voice style, emotion (happy, sad, news), gender, and pace via natural-language descriptions. Runs locally on CPU/GPU."
     default_params:
-      description: "A female speaker with a clear, calm, and moderate-paced tone, speaking in Bengali."
+      description: "Aditi speaks in Bengali with Narration emotion, at a clear, moderate pace. The recording is of very high quality with no background noise."
 
   # ==========================================
   # 3. Cloud Provider (Commercial APIs)

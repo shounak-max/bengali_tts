@@ -12,6 +12,7 @@ from transformers import VitsModel, AutoTokenizer
 from src.core.base_adapter import TTSAdapter, AudioResult, ModelConfig
 from src.utils.audio_utils import AudioUtils
 from src.utils.text_processor import TextProcessor
+from src.utils.proxy_utils import no_proxy_context
 
 
 class LocalMMSAdapter(TTSAdapter):
@@ -32,8 +33,12 @@ class LocalMMSAdapter(TTSAdapter):
     def _load_model(self):
         """Lazy load model and tokenizer into cache."""
         if self.checkpoint not in LocalMMSAdapter._model_cache:
-            tokenizer = AutoTokenizer.from_pretrained(self.checkpoint)
-            model = VitsModel.from_pretrained(self.checkpoint)
+            # Disable broken system proxy (if any) during HuggingFace Hub download.
+            # The model is cached locally after the first successful download,
+            # so subsequent calls never hit the network.
+            with no_proxy_context():
+                tokenizer = AutoTokenizer.from_pretrained(self.checkpoint)
+                model = VitsModel.from_pretrained(self.checkpoint)
             model.to(self.device)
             model.eval()
             LocalMMSAdapter._tokenizer_cache[self.checkpoint] = tokenizer

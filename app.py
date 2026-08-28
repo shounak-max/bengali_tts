@@ -96,24 +96,66 @@ speech_pitch = st.sidebar.slider("Voice Pitch Adjustment", -20, 20, 0, 2, help="
 parallel_gen = st.sidebar.checkbox("Parallel Generation", value=False, help="Run multiple models concurrently in background threads")
 
 # IndicParler voice-description prompt (only shown when IndicParler is selected)
+# Preset descriptions embed the literal keyword tokens IndicParler-Bengali was fine-tuned on.
+# Preset descriptions embed named speakers (Aditi, Riya, Rashmi, Tapan, Arjun, Arnav)
+# combined with literal emotion keyword tokens (Narration, Happy, Sad, News, Conversation, Surprise).
+_INDIC_PARLER_PRESETS = {
+    "😌 Calm & Clear (Aditi)": (
+        "Aditi speaks in Bengali with Narration emotion, calm and clear, "
+        "at a moderate pace. The recording is of very high quality with no background noise."
+    ),
+    "😊 Happy & Warm (Riya)": (
+        "Riya speaks in Bengali with Happy emotion, warm and uplifting, "
+        "at a moderate pace. High quality audio, no background noise."
+    ),
+    "😢 Sad & Soft (Rashmi)": (
+        "Rashmi speaks in Bengali with Sad emotion, soft and slow delivery. "
+        "The recording is of very high quality with no background noise."
+    ),
+    "📰 News Anchor (Tapan)": (
+        "Tapan speaks in Bengali with News emotion, authoritative and professional, "
+        "at a moderate pace. High quality studio recording, no background noise."
+    ),
+    "📖 Storyteller (Arjun)": (
+        "Arjun speaks in Bengali with Narration emotion, expressive and dynamic delivery. "
+        "High quality audio with no background noise."
+    ),
+    "⚡ Energetic & Fast (Arnav)": (
+        "Arnav speaks in Bengali with Surprise emotion, fast-paced and high energy. "
+        "High quality recording with no background noise."
+    ),
+    "🧘 Slow & Meditative (Aditi)": (
+        "Aditi speaks in Bengali with Conversation emotion, slow and soothing, "
+        "at a peaceful pace. High quality audio with no background noise."
+    ),
+    "✏️ Custom (Edit Below)": "",
+}
+
 if any("indic_parler" in mid for mid in selected_model_ids):
     st.sidebar.markdown("---")
-    st.sidebar.markdown("### 🎭 IndicParler Voice Description")
+    st.sidebar.markdown("### 🎭 IndicParler Emotion & Voice Style")
+    selected_preset_label = st.sidebar.selectbox(
+        "Emotion / Style Preset",
+        options=list(_INDIC_PARLER_PRESETS.keys()),
+        index=0,
+        help="Pick a preset emotion/style. Choose 'Custom' to write your own description.",
+        key="indic_parler_preset"
+    )
+    preset_value = _INDIC_PARLER_PRESETS[selected_preset_label]
+
     indic_parler_description = st.sidebar.text_area(
-        "Describe the desired voice style, emotion, and pace",
-        value="A female speaker with a clear, calm, and moderate-paced tone, speaking in Bengali.",
-        height=80,
+        "Voice Description (auto-filled from preset, editable)",
+        value=preset_value,
+        height=100,
         help=(
-            "IndicParler-TTS lets you control the voice via natural language. "
-            "Examples:\n"
-            "• 'A warm female voice with a happy tone'\n"
-            "• 'A male news anchor voice, clear and professional'\n"
-            "• 'An energetic young male speaker with fast pace'"
+            "IndicParler-TTS controls voice style via natural language. "
+            "Describe speaker name, emotion, pace, and tone in English.\n"
+            "Tip: include Bengali speaker names (Aditi, Riya, Rashmi, Tapan, Arjun, Arnav) for best results."
         ),
         key="indic_parler_desc"
     )
 else:
-    indic_parler_description = "A female speaker with a clear, calm, and moderate-paced tone, speaking in Bengali."
+    indic_parler_description = _INDIC_PARLER_PRESETS["😌 Calm & Clear (Aditi)"]
 
 st.sidebar.markdown("---")
 st.sidebar.markdown(f"**Session ID**: `{st.session_state.session_id}`")

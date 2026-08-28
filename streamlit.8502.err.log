@@ -1,0 +1,202 @@
+2026-08-28 11:01:19.258 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-08-28 11:01:19.522 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+Flash attention 2 is not installed
+2026-08-28 11:01:20.428 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+C:\FOSSEE\KiCad\bin\Lib\site-packages\streamlit\watcher\local_sources_watcher.py:255: UserWarning: Torchaudio's I/O functions now support per-call backend dispatch. Importing backend implementation directly is no longer guaranteed to work. Please use `backend` keyword with load/save/info function, instead of calling the underlying implementation directly.
+  if hasattr(m, "__path__")
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /facebook/mms-tts-ben/resolve/main/tokenizer_config.json (Caused by ProxyError('Cannot connect to proxy.', NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x000001496B383FA0>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it')))"), '(Request ID: 30a07b44-578b-4a68-8c34-97fe0fae1063)')' thrown while requesting HEAD https://huggingface.co/facebook/mms-tts-ben/resolve/main/tokenizer_config.json
+Retrying in 1s [Retry 1/5].
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /facebook/mms-tts-ben/resolve/main/tokenizer_config.json (Caused by ProxyError('Cannot connect to proxy.', NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x000001496B2C89D0>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it')))"), '(Request ID: 0fd25c5e-b7e1-4731-bb0c-8452f28582ad)')' thrown while requesting HEAD https://huggingface.co/facebook/mms-tts-ben/resolve/main/tokenizer_config.json
+Retrying in 2s [Retry 2/5].
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /facebook/mms-tts-ben/resolve/main/tokenizer_config.json (Caused by ProxyError('Cannot connect to proxy.', NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x000001496B2C8E20>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it')))"), '(Request ID: 34211529-30e4-4cbc-ae9b-66e6e2009d53)')' thrown while requesting HEAD https://huggingface.co/facebook/mms-tts-ben/resolve/main/tokenizer_config.json
+Retrying in 4s [Retry 3/5].
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /facebook/mms-tts-ben/resolve/main/tokenizer_config.json (Caused by ProxyError('Cannot connect to proxy.', NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x000001496B3430D0>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it')))"), '(Request ID: 1d3fe6b0-2389-4d32-a0ff-753baf458d59)')' thrown while requesting HEAD https://huggingface.co/facebook/mms-tts-ben/resolve/main/tokenizer_config.json
+Retrying in 8s [Retry 4/5].
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /facebook/mms-tts-ben/resolve/main/tokenizer_config.json (Caused by ProxyError('Cannot connect to proxy.', NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x000001496B2C8A30>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it')))"), '(Request ID: a8243a71-2a26-402b-ac0a-ae9eff66ec42)')' thrown while requesting HEAD https://huggingface.co/facebook/mms-tts-ben/resolve/main/tokenizer_config.json
+Retrying in 8s [Retry 5/5].
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /facebook/mms-tts-ben/resolve/main/tokenizer_config.json (Caused by ProxyError('Cannot connect to proxy.', NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x000001496B2C8D30>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it')))"), '(Request ID: 1eabb32e-c425-4ad2-be0d-67b45e030386)')' thrown while requesting HEAD https://huggingface.co/facebook/mms-tts-ben/resolve/main/tokenizer_config.json
+2026-08-28 11:02:04.664 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-08-28 11:02:04.681 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-08-28 11:02:04.752 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-08-28 11:02:04.785 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-08-28 11:02:20.912 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-08-28 11:02:20.929 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-08-28 11:02:20.994 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-08-28 11:02:21.028 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-08-28 11:03:13.913 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-08-28 11:03:13.923 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-08-28 11:03:14.003 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-08-28 11:03:14.028 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /facebook/mms-tts-ben/resolve/main/tokenizer_config.json (Caused by ProxyError('Cannot connect to proxy.', NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x000001496A3FD5B0>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it')))"), '(Request ID: 0e74fbbe-58cc-4123-9c0c-c95015d5440f)')' thrown while requesting HEAD https://huggingface.co/facebook/mms-tts-ben/resolve/main/tokenizer_config.json
+Retrying in 1s [Retry 1/5].
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /facebook/mms-tts-ben/resolve/main/tokenizer_config.json (Caused by ProxyError('Cannot connect to proxy.', NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x000001496B321250>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it')))"), '(Request ID: 71490ba1-9607-4277-81c9-e4399fb2a3b2)')' thrown while requesting HEAD https://huggingface.co/facebook/mms-tts-ben/resolve/main/tokenizer_config.json
+Retrying in 2s [Retry 2/5].
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /facebook/mms-tts-ben/resolve/main/tokenizer_config.json (Caused by ProxyError('Cannot connect to proxy.', NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x000001496A8F3DF0>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it')))"), '(Request ID: bf8c3d00-aeef-4f70-b0ae-e900e486623f)')' thrown while requesting HEAD https://huggingface.co/facebook/mms-tts-ben/resolve/main/tokenizer_config.json
+Retrying in 4s [Retry 3/5].
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /facebook/mms-tts-ben/resolve/main/tokenizer_config.json (Caused by ProxyError('Cannot connect to proxy.', NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x000001496B2C8BB0>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it')))"), '(Request ID: 21a6809e-93ca-4070-9c26-5c92f419166e)')' thrown while requesting HEAD https://huggingface.co/facebook/mms-tts-ben/resolve/main/tokenizer_config.json
+Retrying in 8s [Retry 4/5].
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /facebook/mms-tts-ben/resolve/main/tokenizer_config.json (Caused by ProxyError('Cannot connect to proxy.', NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x000001496B2C86A0>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it')))"), '(Request ID: 2a04eca0-746d-4198-86a7-b6cbd64cd82a)')' thrown while requesting HEAD https://huggingface.co/facebook/mms-tts-ben/resolve/main/tokenizer_config.json
+Retrying in 8s [Retry 5/5].
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /facebook/mms-tts-ben/resolve/main/tokenizer_config.json (Caused by ProxyError('Cannot connect to proxy.', NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x000001496A43A7F0>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it')))"), '(Request ID: c81fde92-8382-422e-91fb-601aee4c38c4)')' thrown while requesting HEAD https://huggingface.co/facebook/mms-tts-ben/resolve/main/tokenizer_config.json
+2026-08-28 11:04:33.955 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-08-28 11:04:33.969 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-08-28 11:04:34.029 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-08-28 11:04:34.058 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-08-28 11:18:19.124 Uncaught exception GET /_stcore/stream (127.0.0.1)
+HTTPServerRequest(protocol='http', host='127.0.0.1:8502', method='GET', uri='/_stcore/stream', version='HTTP/1.1', remote_ip='127.0.0.1')
+Traceback (most recent call last):
+  File "C:\FOSSEE\KiCad\bin\Lib\site-packages\tornado\websocket.py", line 965, in _accept_connection
+    open_result = handler.open(*handler.open_args, **handler.open_kwargs)
+  File "C:\FOSSEE\KiCad\bin\Lib\site-packages\streamlit\web\server\browser_websocket_handler.py", line 198, in open
+    self._session_id = self._runtime.connect_session(
+  File "C:\FOSSEE\KiCad\bin\Lib\site-packages\streamlit\runtime\runtime.py", line 391, in connect_session
+    session_id = self._session_mgr.connect_session(
+  File "C:\FOSSEE\KiCad\bin\Lib\site-packages\streamlit\runtime\websocket_session_manager.py", line 97, in connect_session
+    self._session_storage.delete(existing_session.id)
+  File "C:\FOSSEE\KiCad\bin\Lib\site-packages\streamlit\runtime\memory_session_storage.py", line 74, in delete
+    del self._cache[session_id]
+  File "C:\FOSSEE\KiCad\bin\Lib\site-packages\cachetools\__init__.py", line 471, in __delitem__
+    raise KeyError(key)
+KeyError: 'addd32bd-7104-42ef-a4f1-a2c17cfc159c'
+2026-08-28 11:18:21.541 Session with id addd32bd-7104-42ef-a4f1-a2c17cfc159c is already connected! Connecting to a new session.
+2026-08-28 11:22:34.519 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-08-28 11:22:34.754 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-08-28 11:22:34.823 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+C:\FOSSEE\KiCad\bin\Lib\site-packages\streamlit\watcher\local_sources_watcher.py:255: UserWarning: Torchaudio's I/O functions now support per-call backend dispatch. Importing backend implementation directly is no longer guaranteed to work. Please use `backend` keyword with load/save/info function, instead of calling the underlying implementation directly.
+  if hasattr(m, "__path__")
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /facebook/mms-tts-ben/resolve/main/tokenizer_config.json (Caused by ProxyError('Cannot connect to proxy.', NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x000001496A63A4F0>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it')))"), '(Request ID: 136dd1ee-605a-4947-95e7-b2caef83a3f9)')' thrown while requesting HEAD https://huggingface.co/facebook/mms-tts-ben/resolve/main/tokenizer_config.json
+Retrying in 1s [Retry 1/5].
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /facebook/mms-tts-ben/resolve/main/tokenizer_config.json (Caused by ProxyError('Cannot connect to proxy.', NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x000001496A61E7C0>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it')))"), '(Request ID: 1d1d6641-2a46-47eb-8048-0e48bc80a1e8)')' thrown while requesting HEAD https://huggingface.co/facebook/mms-tts-ben/resolve/main/tokenizer_config.json
+Retrying in 2s [Retry 2/5].
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /facebook/mms-tts-ben/resolve/main/tokenizer_config.json (Caused by ProxyError('Cannot connect to proxy.', NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x000001496A63AD00>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it')))"), '(Request ID: 02fc560d-4f30-49c7-ba84-03b5ab47103d)')' thrown while requesting HEAD https://huggingface.co/facebook/mms-tts-ben/resolve/main/tokenizer_config.json
+Retrying in 4s [Retry 3/5].
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /facebook/mms-tts-ben/resolve/main/tokenizer_config.json (Caused by ProxyError('Cannot connect to proxy.', NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x000001496A63AB50>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it')))"), '(Request ID: 45056af0-5827-467a-97cd-205ad86b09ea)')' thrown while requesting HEAD https://huggingface.co/facebook/mms-tts-ben/resolve/main/tokenizer_config.json
+Retrying in 8s [Retry 4/5].
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /facebook/mms-tts-ben/resolve/main/tokenizer_config.json (Caused by ProxyError('Cannot connect to proxy.', NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x000001496A63A280>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it')))"), '(Request ID: 67be5347-f71f-44c2-8246-49ead061d2cb)')' thrown while requesting HEAD https://huggingface.co/facebook/mms-tts-ben/resolve/main/tokenizer_config.json
+Retrying in 8s [Retry 5/5].
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /facebook/mms-tts-ben/resolve/main/tokenizer_config.json (Caused by ProxyError('Cannot connect to proxy.', NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x000001496A63A790>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it')))"), '(Request ID: 0fed6493-2a86-447e-ad10-214cdc5884b7)')' thrown while requesting HEAD https://huggingface.co/facebook/mms-tts-ben/resolve/main/tokenizer_config.json
+2026-08-28 11:23:28.758 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-08-28 11:23:28.769 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-08-28 11:23:28.867 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-08-28 11:23:28.959 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-08-28 11:27:07.446 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-08-28 11:27:07.662 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-08-28 11:27:07.734 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+C:\FOSSEE\KiCad\bin\Lib\site-packages\streamlit\watcher\local_sources_watcher.py:255: UserWarning: Torchaudio's I/O functions now support per-call backend dispatch. Importing backend implementation directly is no longer guaranteed to work. Please use `backend` keyword with load/save/info function, instead of calling the underlying implementation directly.
+  if hasattr(m, "__path__")

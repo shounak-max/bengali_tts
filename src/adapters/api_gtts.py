@@ -10,6 +10,7 @@ from typing import Tuple
 from src.core.base_adapter import TTSAdapter, AudioResult, ModelConfig
 from src.utils.audio_utils import AudioUtils
 from src.utils.text_processor import TextProcessor
+from src.utils.proxy_utils import no_proxy_context
 
 
 class GTTSAdapter(TTSAdapter):
@@ -46,7 +47,9 @@ class GTTSAdapter(TTSAdapter):
         try:
             tts = gTTS(text=cleaned_text, lang=self.lang, tld=tld, slow=slow)
             bio = io.BytesIO()
-            tts.write_to_fp(bio)
+            # Disable broken system proxy so requests bypasses it and connects directly.
+            with no_proxy_context():
+                tts.write_to_fp(bio)
             bio.seek(0)
             audio_bytes = bio.read()
 

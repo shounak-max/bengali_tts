@@ -12,6 +12,7 @@ from typing import Tuple
 from src.core.base_adapter import TTSAdapter, AudioResult, ModelConfig
 from src.utils.audio_utils import AudioUtils
 from src.utils.text_processor import TextProcessor
+from src.utils.proxy_utils import no_proxy_context
 
 
 class IndicParlerAdapter(TTSAdapter):
@@ -29,10 +30,18 @@ class IndicParlerAdapter(TTSAdapter):
         self._model = None
         self._tokenizer = None
 
-        # Default voice description used when the caller doesn't supply one
+        # Default voice description used when the caller doesn't supply one.
+        # IMPORTANT: use the literal keyword tokens IndicParler was fine-tuned against
+        # (Narration, Conversation, News, Happy, Sad, Anger, Fear, Surprise, Neutral, Command)
+        # rather than free-form adjectives — the model responds to these specific tokens.
+        # "Neutral" actively suppresses expressiveness; "Narration" is the safe general default.
         self.default_description = config.default_params.get(
             "description",
-            "A female speaker with a clear, calm, and moderate-paced tone, speaking in Bengali."
+            (
+                "Aditi speaks in Bengali with Narration emotion, at a clear, "
+                "moderate pace. The recording is of very high quality with no "
+                "background noise."
+            )
         )
 
     def _load_model(self):
@@ -48,13 +57,18 @@ class IndicParlerAdapter(TTSAdapter):
             ParlerTTSConfig.has_no_defaults_at_init = True
 
             hf_token = os.environ.get("HF_TOKEN", None)
-            
-            # Load main prompt tokenizer
-            tokenizer = AutoTokenizer.from_pretrained(cache_key, token=hf_token)
-            
-            # Load model
-            from transformers import GenerationConfig
-            model = ParlerTTSForConditionalGeneration.from_pretrained(cache_key, token=hf_token)
+
+            # Disable broken system proxy during HuggingFace Hub download.
+            # After the first download the weights are cached locally (~/.cache/huggingface)
+            # and no network access is needed on subsequent calls.
+            with no_proxy_context():
+                # Load main prompt tokenizer
+                tokenizer = AutoTokenizer.from_pretrained(cache_key, token=hf_token)
+
+                # Load model
+                from transformers import GenerationConfig
+                model = ParlerTTSForConditionalGeneration.from_pretrained(cache_key, token=hf_token)
+
             model.to(self.device)
             model.eval()
             if getattr(model, "generation_config", None) is None:
@@ -67,7 +81,8 @@ class IndicParlerAdapter(TTSAdapter):
             try:
                 text_encoder_name = getattr(model.config.text_encoder, "_name_or_path", None)
                 if text_encoder_name:
-                    desc_tokenizer = AutoTokenizer.from_pretrained(text_encoder_name, token=hf_token)
+                    with no_proxy_context():
+                        desc_tokenizer = AutoTokenizer.from_pretrained(text_encoder_name, token=hf_token)
                 else:
                     desc_tokenizer = tokenizer
             except Exception:
@@ -100,10 +115,20 @@ class IndicParlerAdapter(TTSAdapter):
         Extra keyword arguments
         -----------------------
         description : str
-            Natural-language description of the desired voice style / emotion.
-            Examples:
-              - "A warm female voice with a happy tone"
-              - "A male news anchor voice, clear and professional"
+            Natural-language description embedding the trained emotion/style keyword tokens.
+            IndicParler-Bengali was fine-tuned on these specific tokens — embed them literally:
+
+            Emotion tokens : Happy, Sad, Anger, Fear, Disgust, Surprise, Neutral
+            Style tokens   : Narration, Conversation, News, Command, Proper Noun
+
+            Good examples (embed the token word directly):
+              - "A female speaker with Happy emotion, warm and uplifting delivery, moderate pace."
+              - "Speaker uses Sad emotion, slow and subdued Bengali speech, high quality recording."
+              - "A male News anchor voice, professional and measured pace, very clear pronunciation."
+              - "Narration style, female voice, expressive and engaging, high quality audio."
+
+        temperature : float (default 1.0)
+            Sampling temperature. Higher = more expressive/varied; lower = more deterministic.
         """
         start_time = time.perf_counter()
         cleaned_text = TextProcessor.normalize(text)
@@ -137,11 +162,17 @@ class IndicParlerAdapter(TTSAdapter):
                 cleaned_text, return_tensors="pt"
             ).input_ids.to(self.device)
 
-            # Generate audio waveform
+            # Generate audio waveform.
+            # do_sample=True enables sampling-based decoding (expressive, varied output).
+            # Greedy decoding (the default when do_sample is not set) trends toward
+            # low-variance, monotone output regardless of the description prompt.
+            temperature = float(params.get("temperature", 1.0))
             with torch.no_grad():
                 generation = self._model.generate(
                     input_ids=input_ids,
-                    prompt_input_ids=prompt_input_ids
+                    prompt_input_ids=prompt_input_ids,
+                    do_sample=True,
+                    temperature=temperature,
                 )
 
             audio_arr = generation.cpu().numpy().squeeze()
